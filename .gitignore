@@ -1,2 +1,6 @@
 venv/
 dataset/
+/.idea/
+/backend/__pycache__/
+/model_training/tier3_nlp_model/
+/model_training/tier3_model/

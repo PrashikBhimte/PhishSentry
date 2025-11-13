@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phishing Detected!</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f8d7da;
+      color: #721c24;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+    }
+    .container {
+      max-width: 600px;
+      padding: 40px;
+      border: 2px solid #f5c6cb;
+      border-radius: 10px;
+      background-color: #fff;
+    }
+    img {
+      width: 100px;
+      height: 100px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-top: 20px;
+    }
+    p {
+      font-size: 1.2em;
+    }
+    #site-url {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #f9f9f9;
+      padding: 5px;
+      border-radius: 5px;
+      word-break: break-all;
+    }
+    #proceed-link {
+      margin-top: 20px;
+      font-size: 0.9em;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="icons/icon128.png" alt="Warning Icon">
+    <h1>Phishing Site Blocked!</h1>
+    <p>PhishSentry detected that the site you are trying to visit is a potential phishing scam.</p>
+    <p>Site: <strong id="site-url">...</strong></p>
+    <a href="#" id="proceed-link">I understand the risk and want to proceed anyway.</a>
+  </div>
+  <script>
+    // Get the blocked URL from the query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const site = urlParams.get('site');
+
+    document.getElementById('site-url').textContent = site;
+    document.getElementById('proceed-link').href = site;
+  </script>
+</body>
+</html>
